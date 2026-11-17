@@ -12,6 +12,8 @@ public :
     DelayRead() {
     }
     
+    static constexpr int readOffset = 64;
+
     float x_sr;         /* samples per msec */
     
     void init(float sampleRate) {
@@ -28,7 +30,7 @@ public :
         float *vp = ctl->c_vec;
         int phase = ctl->c_phase;
         
-        float zerodel = 0;
+        const float zerodel = (float)(readOffset + 1);
         
         for (int i = 0 ; i < n; i++) {
             
@@ -44,7 +46,7 @@ public :
             int idelsamps = (int)floor(delsamps);
             float frac = delsamps - (float)idelsamps;
             
-            idelsamps = idelsamps + (64 - i);
+            idelsamps = idelsamps + (readOffset - i);
             
             int samplePosition = (phase - idelsamps);
             

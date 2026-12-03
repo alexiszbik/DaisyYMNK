@@ -1,7 +1,7 @@
 #pragma once
 
 #define MAX_PRESET_SIZE    64   // floats par preset
-#define MAX_PRESETS        16   // can we do more ?
+#define MAX_PRESETS        64
 
 class IPresetManager
 {

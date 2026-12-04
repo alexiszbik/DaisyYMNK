@@ -24,6 +24,7 @@ public:
     double getTempo() const;
 
     virtual void trigKick();
+    virtual void onMidiStart();
 
 private:
     double tempo = 120.0;

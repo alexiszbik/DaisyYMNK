@@ -31,4 +31,7 @@ void SyncedDSPKernel::trigKick() {
 
 }
 
+void SyncedDSPKernel::onMidiStart() {
+}
+
 }

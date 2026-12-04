@@ -25,7 +25,9 @@ void SyncedModuleCore::processMIDI(MIDIMessageType messageType, int channel, int
 {
     ModuleCore::processMIDI(messageType, channel, dataA, dataB);
 
-    if (messageType == MIDIMessageType::kControlChange && channel == kCommonChannel) {
+    if (messageType == MIDIMessageType::kMidiStart) {
+        syncKernel->onMidiStart();
+    } else if (messageType == MIDIMessageType::kControlChange && channel == kCommonChannel) {
         if (dataA == tempoChangeCC) {
             double newTempo = dataB + 60;
             syncKernel->setTempo(newTempo);
